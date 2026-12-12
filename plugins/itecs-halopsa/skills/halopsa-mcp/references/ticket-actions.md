@@ -14,6 +14,12 @@ If the ticket’s current workflow step has no Resolve or Close action, identify
 
 Report the applied `outcome_name` and actual status from `operation.result.ticket_readback`. When `operation.result.pending_customer_confirmation` is true, report that the ticket is pending client confirmation. Use `action_readback` to verify the stored note and `email_user_recorded` for the action’s email evidence. Inbox delivery requires separate evidence. If the action outcome is uncertain, read back the ticket and its action before any retry.
 
+## Projects and opportunities
+
+Use the project or opportunity ID as `ticket_id` for time and email. To address the sales contact set `opportunity_contact: true` and omit `to`. If Email User is unavailable, select an email-capable outcome offered on that record and supply its ID. Report the outbound action separately from recipient delivery.
+
+Use `halopsa.projects.update_status` for a direct project status change. Compare the saved status with the requested status. For sales dispositions see the [opportunity procedures](../../sales-opportunity-workflow/references/opportunities.md).
+
 ## Screenshot attachment
 
 Use the screenshot’s absolute local path with `halopsa.attachments.upload` on the exact ticket. PNG and JPEG are supported. A chat image without a file path needs to be saved as a local file first. If the app provided a readable path in a hidden folder, copy the screenshot bytes to a visible local folder and use that path. On Windows, Downloads is a visible folder when the screenshot is under a hidden AppData path.
