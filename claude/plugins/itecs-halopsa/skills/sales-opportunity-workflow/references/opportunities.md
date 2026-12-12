@@ -18,7 +18,11 @@ Reuse known IDs and search for records whose identity is unresolved before creat
 
 ## Advancing the opportunity
 
-Use `halopsa.opportunities.execute_workflow_action` with an `outcome_id` from `halopsa.ticket_outcomes.list` for the opportunity and the immediate read’s `last_update` as `expected_last_update`. The preview shows the step transition and the action's fields, including mandatory members of field groups, with choices. Typical Project Opportunity actions are Contact Made, Scope Project, Complete Internal Review, Record SOW Sent, Record Customer Approval, Accept Delivery Handoff and Lost. Create Delivery Project is a HaloPSA system action; do it in HaloPSA or create the delivery project with the project tools.
+Use `halopsa.opportunities.execute_workflow_action` with an `outcome_id` from `halopsa.ticket_outcomes.list` for the opportunity and the immediate read’s `last_update` as `expected_last_update`. The preview shows the step transition and the action's fields, including mandatory members of field groups, with choices. Typical Project Opportunity actions are Contact Made, Scope Project, Complete Internal Review, Record SOW Sent, Record Customer Approval, Accept Delivery Handoff and Lost. Continue Existing Delivery Project may be available at every step. Supply the existing project ID in the requested field. When the tenant offers Create Delivery Project with a configured child type, verify the new project ID in the action readback.
+
+Use `halopsa.opportunities.close` for a direct sales disposition. Pass the current `expected_last_update`, a `closed_status_id` from the ticket statuses and the tenant's `closure_category_id` for won or lost. Zero is valid. Include the reason or conversion date when applicable. A direct close does not run delivery handoff.
+
+Use `halopsa.ticket_actions.create_time_entry` on the opportunity ID for time. For a requested email through the opportunity use `halopsa.ticket_actions.send_email` with `opportunity_contact: true` and an available email-capable outcome.
 
 Change potential value, target date or contact fields with `halopsa.opportunities.update`. Fields that are read-only on the opportunity screen change only through the workflow action that presents them.
 

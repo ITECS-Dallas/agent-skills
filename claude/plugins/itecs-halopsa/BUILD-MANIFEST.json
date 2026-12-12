@@ -1,10 +1,10 @@
 {
   "source_repository": "https://github.com/ITECS-Dallas/GO-MCP",
-  "source_revision": "b55a64a43c6e6cc0d4bc20d26169261794fe41c2",
+  "source_revision": "87e82b5d6a3de7ceed33ce9ba53a84fd2ea6ca2d",
   "source_dirty": false,
-  "go_toolchain": "go version go1.27.4 darwin/arm64",
+  "go_toolchain": "go version go1.27.5 darwin/arm64",
   "plugin": "itecs-halopsa",
-  "version": "0.18.5",
+  "version": "0.19.0",
   "build_flags": [
     "-trimpath",
     "-ldflags=-s -w -buildid="
@@ -13,48 +13,48 @@
     {
       "path": "bin/halopsa-mcp-darwin-amd64",
       "target": "darwin-amd64",
-      "sha256": "f87e881d483cbd14dc0f2414cd7752d224e03a998faf973a14b6a241d4e618ae",
-      "bytes": 11138976,
+      "sha256": "1ed4450fba0c38b401b6546a9e7fc40cf56626099fa0004a3a8209e1b87a5adb",
+      "bytes": 11349280,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
     },
     {
       "path": "bin/halopsa-mcp-darwin-arm64",
       "target": "darwin-arm64",
-      "sha256": "b17a7a60c4a63e71085ee1be29897f4d3a2eda6b6b6c67e0e34db983ac731010",
-      "bytes": 10263778,
+      "sha256": "8c95327024800a0cfcce12cbf8e27a0b80d54ae0e4238bc5e915fdec64530084",
+      "bytes": 10450946,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
     },
     {
       "path": "bin/halopsa-mcp-linux-amd64",
       "target": "linux-amd64",
-      "sha256": "75cbbbba003dbb0df12fd6d72b18e4df0a431adb5390dddf5f82d55f825ce43c",
-      "bytes": 10715260,
+      "sha256": "625a02eddafd8d3a629244d4a13057c98922e8671a512b6dcedd6466fdcfcd7b",
+      "bytes": 10920060,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
     },
     {
       "path": "bin/halopsa-mcp-linux-arm64",
       "target": "linux-arm64",
-      "sha256": "cb039640d03e556dd7ef3dee545901f92aca15e5edbdc1dfc0656bde9138e6e6",
-      "bytes": 9830524,
+      "sha256": "5c852f669fa778b8f8136fa26845324e381d26dd2adcab36f7a160e275fa8cd7",
+      "bytes": 10027132,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
     },
     {
       "path": "bin/halopsa-mcp-windows-amd64.exe",
       "target": "windows-amd64",
-      "sha256": "7d29798b5fa1e911d41261bfa433996af750900b45229de87f0906b6ce70a6d3",
-      "bytes": 11005440,
+      "sha256": "37a85f9707af756af336d8336f5cb427e950fbbc921b98ffc371ed0bfb036b10",
+      "bytes": 11210240,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
     },
     {
       "path": "bin/halopsa-mcp-windows-arm64.exe",
       "target": "windows-arm64",
-      "sha256": "742feec500ce8ac24a14fa4a04c4176fe4d1be493471c8a277159c5c7a9bb531",
-      "bytes": 10003968,
+      "sha256": "3b03f4a875cd208fe886f44a00670e6b6cd7e034c4b71d041c5f88c711c0a265",
+      "bytes": 10185728,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
     }
@@ -71,6 +71,7 @@
     "halopsa.clients.get",
     "halopsa.clients.list",
     "halopsa.clients.update",
+    "halopsa.contracts.close",
     "halopsa.contracts.create",
     "halopsa.contracts.get",
     "halopsa.contracts.list",
@@ -80,7 +81,10 @@
     "halopsa.invoices.get",
     "halopsa.invoices.list",
     "halopsa.invoices.sync_to_accounting",
+    "halopsa.invoices.update",
+    "halopsa.invoices.update_lines",
     "halopsa.metadata.list",
+    "halopsa.opportunities.close",
     "halopsa.opportunities.create",
     "halopsa.opportunities.execute_workflow_action",
     "halopsa.opportunities.list",
@@ -92,9 +96,14 @@
     "halopsa.projects.update_status",
     "halopsa.purchase_orders.get",
     "halopsa.purchase_orders.list",
+    "halopsa.recurring_invoices.create",
     "halopsa.recurring_invoices.get",
     "halopsa.recurring_invoices.list",
+    "halopsa.recurring_invoices.update",
     "halopsa.recurring_invoices.update_lines",
+    "halopsa.reports.list",
+    "halopsa.reports.run",
+    "halopsa.search",
     "halopsa.servers.list",
     "halopsa.sites.update",
     "halopsa.ticket_actions.create_private_note",

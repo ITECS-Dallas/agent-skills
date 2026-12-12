@@ -1,14 +1,26 @@
 # ITECS HaloPSA for Atlas
 
-Version 0.18.5 packages 58 typed tools (27 reads and 31 writes) for macOS, Windows and Linux, including one-time invoice creation, invoice approval and QuickBooks Online sync, recurring invoice line edits, tenant metadata, the authenticated technician, billing contracts and charge rates, edits of existing time entries, notes, clients, contacts, sites and assets, compact reads for AI sessions, change history, timesheet and asset reads, and the sales opportunity workflow: Project Opportunities, prospect clients and contacts, internal document attachments and opportunity workflow stages. The technician's request authorizes its stated actions, including client-visible, creation, stage and billing changes. All writes use `confirm`; Atlas resolves required facts internally and does not ask for repeated approval. Draft-only requests stay drafts.
+Version 0.19.0 packages 67 typed tools (30 reads and 37 writes) for macOS, Windows and Linux. Both hosts use the same connector and existing 1Password configuration.
 
 See [the runtime workflow](skills/halopsa-mcp/SKILL.md) for current operation behavior and [Linux support-agent setup](docs/linux-support-agent.md) for ChatGPT subscription authentication, packaging and the canonical `/home/itecs/US1` documentation workspace. The optional [client troubleshooting and how-to skill](skills/service-desk-client-troubleshooting/SKILL.md) continues replies on an existing ticket and closes only after the client clearly confirms resolution or intended task completion. Start a new Codex or Claude Code session after updating the plugin.
+
+## What changed in 0.19.0
+
+- Use `halopsa.search` for a cross-entity query. Identify the match by its table and ID. Different record types can share an ID.
+- Find saved reports with `halopsa.reports.list` and run one by ID with `halopsa.reports.run` (`read:reporting`). The report definition determines which client, invoice and period filters apply. Halo returns all rows on each run. The connector returns one page of rows and the total. Use a consistent period when paging.
+- Use `halopsa.invoices.update` for a one-time invoice header and `halopsa.invoices.update_lines` for specific line edits and additions. Read the detailed invoice for line IDs. The invoice lists forward `contract_id`, `datesearch` and `ready_for_invoicing`. Halo can return the same one-time records with the readiness flag set. Confirm eligibility from the record or a saved report.
+- Create a recurring invoice with `halopsa.recurring_invoices.create`, a client, a name, lines and an optional schedule. Use a stable `idempotency_key` to find an earlier creation. Use `halopsa.recurring_invoices.update` with the negative recurring invoice ID to change its header, disabled state or recurrence. Use the detailed schedule for tenant-specific values. Supply only changes, for example `nextcreationdate`. The connector retains the schedule ID and recurrence fields. Use `halopsa.recurring_invoices.update_lines` for lines.
+- Use `halopsa.contracts.close` with the numeric terminal status from this tenant, end timestamp and current `last_modified`. This immediately deactivates the agreement, stops rolling renewal and turns off contract invoicing. Check the linked recurring invoices returned in the result. Closing the contract leaves those separate schedules unchanged.
+- Use `halopsa.projects.update_status` to set an available closed status. Check the saved ID and status in the readback. For a workflow resolution, use the native ticket action when available.
+- For project and opportunity time, pass the record ID as `ticket_id` to `halopsa.ticket_actions.create_time_entry`. To email an opportunity's sales contact, set `opportunity_contact` on `halopsa.ticket_actions.send_email`. Supply an available email-capable `outcome_id` if Email User is absent. An outbound action confirms Halo recorded the send. Delivery requires separate evidence.
+- Use `halopsa.opportunities.close` for a direct closed status and sales disposition. Read the applicable closed status and the tenant's won or lost category first. Zero is a valid category. For workflow transitions or delivery handoff use `halopsa.opportunities.execute_workflow_action`. The tool recognizes actions offered at every step and checks for a newly linked project after a configured child-project action.
+- Resolve charge rates with `halopsa.metadata.list` and `kind: charge_rates`. Include the client and contract IDs for overrides. Archive a company or contact by setting `inactive: true` with `halopsa.clients.update` or `halopsa.users.update`.
+
+Verify `connector_version: 0.19.0` in a new session.
 
 ## What changed in 0.18.5
 
 - **Recurring line edits no longer reprice discounted lines.** HaloPSA recomputes every line priced as a list price less a percentage whenever any line of the recurring invoice is edited, applying the percent to the already discounted price, so 0.18.4 edits raised those prices (for example 118.75 to 119.0625). `halopsa.recurring_invoices.update_lines` now refuses, before writing, any edit after which HaloPSA would change a line's price, and names the `{line_id, unit_price}` entries to add. A unit price set on a discounted line is written as a flat price with no discount, which HaloPSA keeps. An unrequested price change in the readback is reported as a billing error.
-
-Existing 1Password-backed settings are reused. Verify `connector_version: 0.18.5` in a new session.
 
 ## What changed in 0.18.4
 
@@ -105,18 +117,26 @@ Scopes: linking a contract and logging time need `edit:tickets`. Creating or edi
 The MCP server exposes the current GO-MCP HaloPSA tools:
 
 - `halopsa.servers.list`
+- `halopsa.search`
+- `halopsa.reports.list`
+- `halopsa.reports.run`
 - `halopsa.metadata.list`
 - `halopsa.agents.me`
 - `halopsa.clients.list`
 - `halopsa.clients.get`
 - `halopsa.invoices.list`
 - `halopsa.invoices.get`
+- `halopsa.invoices.update`
+- `halopsa.invoices.update_lines`
 - `halopsa.recurring_invoices.list`
 - `halopsa.recurring_invoices.get`
+- `halopsa.recurring_invoices.create`
+- `halopsa.recurring_invoices.update`
 - `halopsa.contracts.list`
 - `halopsa.contracts.get`
 - `halopsa.contracts.create`
 - `halopsa.contracts.update`
+- `halopsa.contracts.close`
 - `halopsa.purchase_orders.list`
 - `halopsa.purchase_orders.get`
 - `halopsa.projects.list`
@@ -142,6 +162,7 @@ The MCP server exposes the current GO-MCP HaloPSA tools:
 - `halopsa.opportunities.list`
 - `halopsa.opportunities.create`
 - `halopsa.opportunities.update`
+- `halopsa.opportunities.close`
 - `halopsa.opportunities.execute_workflow_action`
 - `halopsa.clients.create`
 - `halopsa.users.create`
@@ -177,7 +198,7 @@ The [sales opportunity workflow skill](skills/sales-opportunity-workflow/SKILL.m
 - Duplicates are refused: an existing client name (ignoring case, punctuation, spacing and legal suffixes), an existing contact email, or an open opportunity with the same summary for the client.
 - Each write is attempted once and followed by the connector's own field-by-field `readback`. Report completion from that readback; never retry a mismatch or error.
 - Attachments are internal, limited to documents, spreadsheets, presentations, saved email and images up to 20 MiB, and refused for hidden paths. Upload requires the SHA-256 shown in the preview.
-- Workflow actions are limited to an opportunity's current workflow step, are recorded as private actions without email or time, and refuse HaloPSA system actions such as creating a child project.
+- Workflow actions follow tenant availability at the current step, including actions available at every step. They record private actions without email or time. For a new delivery project, verify `created_project_ids` in the readback.
 - `halopsa.tickets.list` does not return opportunities; use `halopsa.opportunities.list`.
 
 All write tools use `confirm`: omitted or false for preview, true for an action the technician has requested. That request also covers its client-visible, creation/status and billing steps; no additional category-based confirmation is required. Previews can resolve fields without creating a user approval stage. Ask only for missing required information or an unresolved material choice. Snapshot/status revalidation and independent readback remain part of execution; reconcile ambiguous writes before retrying. Prefer typed tools when suitable, and use other available authorized routes for missing operations. Follow the workspace's authoritative workflow and sender routing, including graph-mail for Brian where configured.
