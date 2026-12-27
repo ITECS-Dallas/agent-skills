@@ -23,4 +23,4 @@ Install ITECS Billing Audit for packaged `scripts/run-source-report sophos-centr
 
 ## Source
 
-Implementation remains in GO-MCP `connectors/sophos-central`. The package build manifest records its source revision and binary hashes.
+Implementation remains in `connectors/sophos-central`. The package build manifest records its source revision and binary hashes.

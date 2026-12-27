@@ -8,7 +8,7 @@
       "api_key_command": [
         "op",
         "read",
-        "op://Automation Vault/REPLACE_WITH_ITEM/API_KEY"
+        "op://Example/REPLACE_WITH_ITEM/API_KEY"
       ],
       "insecure_skip_verify": false,
       "timeout_seconds": 30,

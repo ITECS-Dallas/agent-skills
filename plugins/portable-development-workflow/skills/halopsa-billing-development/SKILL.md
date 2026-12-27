@@ -1,24 +1,11 @@
 ---
 name: halopsa-billing-development
-description: Use when developing GO-MCP HaloPSA source extraction, recurring-invoice evidence, or the HaloPSA input to billing reconciliation.
+description: Use when developing HaloPSA source extraction, recurring-invoice evidence, or the HaloPSA input to billing reconciliation.
 ---
 
-# HaloPSA source and billing workflow
 
-GO-MCP owns connector implementation. ITECS HaloPSA supplies the installed live tools for tickets, projects, notes, time, Start Work, email, contracts, invoices and purchase orders. Use its current runtime catalog for operations rather than inferring capabilities from this development skill.
+# HaloPSA billing connector development
 
-For development, read GO-MCP's `skills/halopsa-mcp/SKILL.md` and connector README in the selected checkout. For an installed monthly workflow, use the ITECS Billing Audit plugin's `billing-reconciliation` skill and packaged commands.
+For development, use the selected connector checkout's instructions, schemas, fixtures and test commands. Trace how service lines, recurring charges, contract coverage, currencies and reporting dates reach the exported source report. Keep extraction separate from offline comparison and test missing and ambiguous mappings.
 
-The source extractor writes correlated `halopsa-recurring-invoices-v3` and `halopsa-client-snapshot-v1` JSON artifacts. It does not refresh operator mappings. The workflow owns `billing-client-crosswalk-v2`; mapping review and finalization work offline against a sealed source run. A mapping correction uses a new reconciliation attempt against the same source bytes.
-
-From a GO-MCP checkout:
-
-```bash
-MONTH=YYYY-MM make hosting-audit-collect
-MONTH=YYYY-MM SOURCE_RUN_ID=SOURCE_ID RECONCILIATION_ID=RECON_ID make hosting-audit-mapping-review
-MONTH=YYYY-MM SOURCE_RUN_ID=SOURCE_ID RECONCILIATION_ID=RECON_ID make hosting-audit-finalize
-```
-
-For standalone extraction, run `go run ./cmd/billing-report -config ~/.codex/halopsa-mcp/config.json -month YYYY-MM -out-dir /absolute/output/path` from `connectors/halopsa`. JSON is the default; add `-json-only=false` for the diagnostic workbook.
-
-Use the requested month, or state the current-month assumption and proceed when none is supplied. Resolve required facts from available context. Keep credentials in the existing command-backed runtime config; do not display their values. Report artifact locations and the evidence relevant to the user's question.
+For live ticket or invoice work use the installed HaloPSA tools. For reports and reconciliation use the Billing Audit plugin. Preserve existing connector configuration and include the report period and source IDs with test results.

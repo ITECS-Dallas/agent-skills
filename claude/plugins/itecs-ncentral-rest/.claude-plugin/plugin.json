@@ -1,7 +1,7 @@
 {
   "name": "itecs-ncentral-rest",
   "version": "0.1.2",
-  "description": "Read-only self-hosted N-central REST inventory with automatic ITECS Automation Vault setup.",
+  "description": "Read-only self-hosted N-central REST inventory with managed first-run setup.",
   "author": {
     "name": "ITECS-Dallas"
   },

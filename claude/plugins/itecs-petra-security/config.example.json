@@ -7,7 +7,7 @@
       "api_key_command": [
         "/opt/homebrew/bin/op-itecs",
         "read",
-        "op://Automation Vault/REPLACE_WITH_ITEM/credential"
+        "op://Example/REPLACE_WITH_ITEM/credential"
       ],
       "timeout_seconds": 30,
       "max_attempts": 4,

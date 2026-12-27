@@ -1,10 +1,6 @@
 #!/usr/bin/python3
-"""US1 operational mail helper; install this file root-owned before configuring it.
-
-Reuses Seafile's existing SMTP account without importing its application settings.
-The recipient and message vocabulary are fixed; no client body is accepted.
-"""
-
+"""Send structured health alerts using locally supplied SMTP settings."""
+import os
 import argparse
 import ast
 from email.message import EmailMessage
@@ -15,8 +11,6 @@ import ssl
 import sys
 
 
-SETTINGS = Path("/opt/seafile-data/seafile/conf/seahub_settings.py")
-RECIPIENT = "notifications@itecsonline.com"
 CODES = {
     "notification_state_unreadable": "RELAY could not read its alert receipt. Inspect the monitor state; repeat-alert suppression may be affected.",
     "health_check_failed": "RELAY health could not be read; inspect the worker configuration and state database.",
@@ -59,14 +53,14 @@ def message(health, sender):
         lines.append(line)
     mail = EmailMessage()
     mail["From"] = sender
-    mail["To"] = RECIPIENT
+    mail["To"] = os.environ["RELAY_NOTIFY_RECIPIENT"]
     mail["Subject"] = "ITECS RELAY recovered" if health["healthy"] else "ITECS RELAY needs attention"
     mail["Auto-Submitted"] = "auto-generated"
     mail["X-Auto-Response-Suppress"] = "All"
-    body = "ITECS RELAY on US1 (.92)\n\n"
+    body = "ITECS RELAY\n\n"
     body += "\n".join(lines) if lines else "All previously reported RELAY health issues have cleared."
     body += ("\n\nThe normal Halo technician queue remains available. For details, inspect "
-             "RELAY status and its service journal on US1. For an uncertain write, "
+             "RELAY status and its service journal. For an uncertain write, "
              "review the Halo action before using RELAY resume.\n")
     mail.set_content(body)
     return mail
@@ -77,7 +71,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="authenticate without sending email")
     args = parser.parse_args()
     try:
-        settings = smtp_settings(SETTINGS)
+        settings = smtp_settings(Path(os.environ["RELAY_SMTP_SETTINGS"]))
         health = None if args.check else json.loads(sys.stdin.read(32768))
         mail = None if args.check else message(health, settings["DEFAULT_FROM_EMAIL"])
         with smtplib.SMTP(settings["EMAIL_HOST"], settings["EMAIL_PORT"], timeout=15) as smtp:

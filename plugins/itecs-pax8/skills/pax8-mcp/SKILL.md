@@ -14,7 +14,7 @@ Use the bundled read-only Pax8 MCP server for live Pax8 lookup workflows in Code
 - Standardize repo names and paths as `pax8`, even if the prompt says "PACS 8".
 - Do not print or commit Pax8 credentials, local config JSON, tokens, raw exports, generated report contents, or sensitive customer detail unless the user explicitly asks for the detail.
 - Use local runtime config under `~/.codex/pax8-mcp/`.
-- Standard technician setup uses 1Password CLI command-backed secrets from item `GO-MCP Pax8 Read Only`; do not create or depend on local secret-bearing `.env` files.
+- Standard technician setup uses 1Password CLI command-backed secrets from item `REPLACE_WITH_ITEM`; do not create or depend on local secret-bearing `.env` files.
 - Keep Pax8 actions read-only.
 - Keep MCP stdout reserved for protocol traffic.
 - Summarize results by default; provide row-level details only when the user requests them.
@@ -39,8 +39,8 @@ Each machine needs local config outside the plugin:
 The config should call `op read` for the approved 1Password item fields, normally:
 
 ```text
-op://ITECS/GO-MCP Pax8 Read Only/PAX8_CLIENT_ID
-op://ITECS/GO-MCP Pax8 Read Only/PAX8_CLIENT_SECRET
+op://Example/REPLACE_WITH_ITEM/PAX8_CLIENT_ID
+op://Example/REPLACE_WITH_ITEM/PAX8_CLIENT_SECRET
 ```
 
 The plugin launcher also honors:

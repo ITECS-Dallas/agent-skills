@@ -12,8 +12,6 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$BaseUrl = "https://halopsa.itecs.io/api"
-$TokenUrl = "https://halopsa.itecs.io/auth/token"
 
 function Stop-Setup {
     param([Parameter(Mandatory = $true)][string]$Message)
@@ -49,8 +47,21 @@ if ($OpExtension -notin @('.exe', '.cmd', '.bat', '.ps1')) {
     Stop-Setup "managed wrapper must be an exe, cmd, bat or ps1 file"
 }
 $PowerShellPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-$ItemTitle = "GO-MCP HaloPSA $TechnicianName Read Write"
-$VaultPrefix = "op://Automation Vault/$ItemTitle"
+$SetupFile = Join-Path $env:USERPROFILE '.config\itecs-agent-skills\halopsa.txt'
+if (-not (Test-Path -LiteralPath $SetupFile -PathType Leaf)) {
+    $SetupFile = Join-Path $env:USERPROFILE 'Github\agent-skills-internal\provisioning\halopsa.txt'
+}
+if (-not (Test-Path -LiteralPath $SetupFile -PathType Leaf)) {
+    Stop-Setup 'Install the managed halopsa.txt profile in ~/.config/itecs-agent-skills/ or use an existing connector config'
+}
+$SetupLines = [IO.File]::ReadAllLines($SetupFile)
+if ($SetupLines.Count -lt 2 -or $SetupLines[0] -notlike 'https://*' -or $SetupLines[1] -notlike 'op://*') {
+    Stop-Setup 'Invalid HaloPSA setup profile'
+}
+$BaseUrl = $SetupLines[0] + '/api'
+$TokenUrl = $SetupLines[0] + '/auth/token'
+$VaultPrefix = $SetupLines[1].Replace('{technician}', $TechnicianName)
+$ItemTitle = $TechnicianName
 
 function New-OpReadCommand {
     param([Parameter(Mandatory = $true)][string]$Field)
@@ -72,10 +83,10 @@ function Read-OpField {
         $Value = & $ReadCommand[0] $ReadCommand[1..($ReadCommand.Length - 1)] 2>$null
     }
     catch {
-        Stop-Setup "Automation Vault item '$ItemTitle' is missing, inaccessible, or incomplete at field $Field"
+        Stop-Setup "Credential item '$ItemTitle' is missing, inaccessible, or incomplete at field $Field"
     }
     if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace(($Value -join "`n"))) {
-        Stop-Setup "Automation Vault item '$ItemTitle' is missing, inaccessible, or incomplete at field $Field"
+        Stop-Setup "Credential item '$ItemTitle' is missing, inaccessible, or incomplete at field $Field"
     }
     return ($Value -join "`n").TrimEnd([char[]]"`r`n")
 }

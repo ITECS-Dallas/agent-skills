@@ -14,7 +14,7 @@ Ask, for example: "Which clients are on Petra and how many licenses are we bille
 
 ## Setup
 
-1. A Petra Admin creates an API key in `app.petrasecurity.com` under Settings → API Keys and saves it in the Automation Vault.
+1. A Petra Admin creates an API key in `app.petrasecurity.com` under Settings → API Keys and saves it in the credential manager.
 2. Copy `config.example.json` to `~/.codex/petra-security-mcp/config.json` (`%USERPROFILE%\.codex\petra-security-mcp\config.json` on Windows), and make it owner-only.
 3. Set `api_key_command` to the `op-itecs` read of that Vault item. The file holds only the command, never the key. `PETRA_SECURITY_MCP_CONFIG` overrides the path.
 4. Install the plugin from the `itecs-agent-skills` marketplace and start a new session.

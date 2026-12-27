@@ -12,7 +12,7 @@ Audit Petra Security clients and license counts for billing.
 ## Rules
 
 - Every tool is read-only. Never ask Petra to change anything.
-- Never print, store or repeat the API key; it is read from the Automation Vault by the configured command.
+- Never print, store or repeat the API key; it is read from the credential manager by the configured command.
 - Report aggregate counts unless the user asks for client detail. Use `include_users` only when the user needs the names of billable users.
 - Map a client to HaloPSA only by `microsoft_tenant_id` with an approved mapping, never by name.
 

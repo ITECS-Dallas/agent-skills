@@ -21,4 +21,4 @@ Install ITECS Billing Audit for packaged `scripts/run-source-report commvault` a
 
 ## Source
 
-Implementation remains in GO-MCP `connectors/commvault`. The package build manifest records its source revision and binary hashes.
+Implementation remains in `connectors/commvault`. The package build manifest records its source revision and binary hashes.

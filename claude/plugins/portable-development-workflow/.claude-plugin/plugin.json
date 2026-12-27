@@ -1,7 +1,7 @@
 {
   "name": "portable-development-workflow",
   "version": "0.2.1",
-  "description": "ITECS agent skills for reusable development workflow and GO-MCP billing connectors.",
+  "description": "ITECS agent skills for reusable development workflow and billing connectors.",
   "author": {
     "name": "ITECS-Dallas"
   },

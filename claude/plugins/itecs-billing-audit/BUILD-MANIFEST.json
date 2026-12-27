@@ -1,5 +1,4 @@
 {
-  "source_repository": "https://github.com/ITECS-Dallas/GO-MCP",
   "source_revision": "3f5eadbc35668bd0e3194e2e4be3492afe7abf93",
   "source_dirty": false,
   "go_toolchain": "go version go1.27.3 darwin/arm64",
@@ -281,12 +280,12 @@
     {
       "path": "references/monthly-billing-audit.md",
       "source": "docs/runbooks/monthly-billing-audit.md",
-      "sha256": "9bff8957aacc4d5ca9df7115e7db56bbbb8f1126a720e82a58e18b9a840e820c"
+      "sha256": "468dee656f72499d2e32de012210b915e8628176a30250a1992c1309c189ba7f"
     },
     {
       "path": "references/source-billing-reconciliation.md",
       "source": "skills/billing-reconciliation/SKILL.md",
-      "sha256": "c2056c525535ce24dae8a625604bedf499fd26bcebe44af2f38c2168ffb31c64"
+      "sha256": "9a26bb3fe05ba376c194d1d9e09cb2e61a41be8005b494acf9f24ce998e8c17c"
     }
   ]
 }

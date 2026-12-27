@@ -4,12 +4,13 @@ $Setup = Join-Path $PSScriptRoot 'configure-halopsa-mcp-windows.ps1'
 $Scratch = Join-Path ([IO.Path]::GetTempPath()) ("Halo Tech O'Neil " + [Guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($Scratch) | Out-Null
 $OriginalPath = $env:PATH
+$OriginalProfile = $env:USERPROFILE
 $OriginalMode = $env:HALOPSA_SETUP_TEST_MODE
 $global:HaloSetupTestOAuthCalls = 0
 
 function Invoke-WebRequest {
     param([switch]$UseBasicParsing, $TimeoutSec, $Uri, $Method, $ContentType, $Body)
-    if ($Uri -ne 'https://halopsa.itecs.io/auth/token' -or $Method -ne 'Post' -or
+    if ($Uri -ne 'https://halo.example.test/auth/token' -or $Method -ne 'Post' -or
         $Body.client_id -ne 'synthetic-id' -or $Body.client_secret -ne 'synthetic-secret') {
         throw 'Unexpected synthetic OAuth request'
     }
@@ -29,10 +30,14 @@ function Expect-Failure {
 }
 
 try {
+    $env:USERPROFILE = $Scratch
+    $ProfileDir = Join-Path $Scratch '.config\itecs-agent-skills'
+    [IO.Directory]::CreateDirectory($ProfileDir) | Out-Null
+    [IO.File]::WriteAllLines((Join-Path $ProfileDir 'halopsa.txt'), [string[]]@('https://halo.example.test', 'op://Example/Test {technician}'))
     $Wrapper = Join-Path $Scratch 'op-itecs.ps1'
     $Stub = @'
 param([string]$Operation, [string]$Reference)
-if ($Operation -ne 'read' -or $Reference -notlike "op://Automation Vault/GO-MCP HaloPSA O'Neil Read Write/*") { exit 9 }
+if ($Operation -ne 'read' -or $Reference -notlike "op://Example/Test O'Neil/*") { exit 9 }
 $Field = ($Reference -split '/')[-1]
 if ($env:HALOPSA_SETUP_TEST_MODE -eq 'wrapper-failure' -and $Field -eq 'HALO_CLIENT_SECRET') {
     [Console]::Out.WriteLine('synthetic-sensitive-error')
@@ -46,8 +51,8 @@ switch ($Field) {
         if ($env:HALOPSA_SETUP_TEST_MODE -eq 'bad-scope') { 'read:distributionlists' } else { 'read:tickets edit:tickets' }
     }
     HALO_AGENT { if ($env:HALOPSA_SETUP_TEST_MODE -eq 'wrong-agent') { 'Other' } else { "O'Neil" } }
-    HALO_BASE_URL { if ($env:HALOPSA_SETUP_TEST_MODE -eq 'wrong-url') { 'https://example.invalid' } else { 'https://halopsa.itecs.io/api' } }
-    HALO_TOKEN_URL { 'https://halopsa.itecs.io/auth/token' }
+    HALO_BASE_URL { if ($env:HALOPSA_SETUP_TEST_MODE -eq 'wrong-url') { 'https://example.invalid' } else { 'https://halo.example.test/api' } }
+    HALO_TOKEN_URL { 'https://halo.example.test/auth/token' }
     default { exit 7 }
 }
 '@
@@ -91,6 +96,7 @@ switch ($Field) {
 }
 finally {
     $env:PATH = $OriginalPath
+    $env:USERPROFILE = $OriginalProfile
     $env:HALOPSA_SETUP_TEST_MODE = $OriginalMode
     # Scratch is an explicitly created, unique directory under the OS temp folder.
     if ([IO.Path]::GetFullPath($Scratch).StartsWith([IO.Path]::GetFullPath([IO.Path]::GetTempPath()), [StringComparison]::OrdinalIgnoreCase)) {

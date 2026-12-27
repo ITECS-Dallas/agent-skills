@@ -4,7 +4,7 @@
 
 ## Tool Surface
 
-The MCP server exposes the current GO-MCP Pax8 tools from `GO-MCP/connectors/pax8`.
+The package provides read-only Pax8 tools. See the [tool catalog](https://github.com/ITECS-Dallas/agent-skills/blob/main/TOOL-CATALOG.json).
 
 ## Runtime Configuration
 
@@ -26,7 +26,7 @@ Override it per session with:
 export PAX8_MCP_CONFIG=/absolute/path/to/config.json
 ```
 
-The standard ITECS setup uses `op read` command-backed secrets in `config.json` against the `GO-MCP Pax8 Read Only` 1Password item. Do not create secret-bearing `.env` files for the standard technician workflow.
+Use a separate command-backed credential reference for each required field. Keep credentials outside the plugin.
 
 Do not commit `.env`, local config JSON, API tokens, client secrets, raw Pax8 exports, or generated billing reports.
 
@@ -75,16 +75,6 @@ For feature discovery without printing secrets:
 go run github.com/modelcontextprotocol/go-sdk/examples/client/listfeatures@latest \
   bash ./scripts/run-pax8-mcp
 ```
-
-## Source Of Truth
-
-The connector implementation source of truth remains the sibling GO-MCP checkout:
-
-```text
-GO-MCP/connectors/pax8
-```
-
-Rebuild this plugin's binaries only from that connector after its tests pass.
 
 ## Packaged reporting and diagnostics
 
