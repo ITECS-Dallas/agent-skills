@@ -54,7 +54,9 @@ itecs_binary() (
   # These cleanup paths belong to this subshell, not the parent launcher.
   lock="$target.lock"
   local count=0
-  until mkdir "$lock" 2>/dev/null; do
+  # Bash noclobber creates a regular file exclusively. A concurrent launcher
+  # or an older installer's lock directory at this same path must win first.
+  until (set -C; : > "$lock") 2>/dev/null; do
     if [[ -f "$target" && "$(itecs_sha256 "$target")" == "$wanted_sha" ]]; then
       printf '%s\n' "$target"; exit 0
     fi
@@ -63,7 +65,7 @@ itecs_binary() (
     sleep 0.1
   done
   compressed='' temporary=''
-  cleanup() { rm -f -- "$compressed" "$temporary"; rmdir -- "$lock"; }
+  cleanup() { rm -f -- "$compressed" "$temporary" "$lock"; }
   trap cleanup EXIT
   # Another launcher may have published between the initial check and the lock.
   if [[ -e "$target" ]]; then
