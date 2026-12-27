@@ -2,6 +2,12 @@
 
 Use the [technician skill](skills/halopsa-mcp/SKILL.md) for tool selection, [ticket actions](skills/halopsa-mcp/references/ticket-actions.md) for changes and the [opportunity workflow](skills/sales-opportunity-workflow/SKILL.md) for sales. See the [client support skill](skills/service-desk-client-troubleshooting/SKILL.md) and [RELAY runtime](runtime/itecs-relay/README.md) for optional support conversations.
 
+## What changed in 0.19.1
+
+The ticket lookup help uses a fictional reference, `ITECS-0000123`. All 67 tools and existing connection settings work as before.
+
+Verify `connector_version: 0.19.1` in a new session.
+
 ## What changed in 0.19.0
 
 - Use `halopsa.search` for a cross-entity query. Identify the match by its table and ID. Different record types can share an ID.
@@ -13,8 +19,6 @@ Use the [technician skill](skills/halopsa-mcp/SKILL.md) for tool selection, [tic
 - For project and opportunity time, pass the record ID as `ticket_id` to `halopsa.ticket_actions.create_time_entry`. To email an opportunity's sales contact, set `opportunity_contact` on `halopsa.ticket_actions.send_email`. Supply an available email-capable `outcome_id` if Email User is absent. An outbound action confirms Halo recorded the send. Delivery requires separate evidence.
 - Use `halopsa.opportunities.close` for a direct closed status and sales disposition. Read the applicable closed status and the tenant's won or lost category first. Zero is a valid category. For workflow transitions or delivery handoff use `halopsa.opportunities.execute_workflow_action`. The tool recognizes actions offered at every step and checks for a newly linked project after a configured child-project action.
 - Resolve charge rates with `halopsa.metadata.list` and `kind: charge_rates`. Include the client and contract IDs for overrides. Archive a company or contact by setting `inactive: true` with `halopsa.clients.update` or `halopsa.users.update`.
-
-Verify `connector_version: 0.19.0` in a new session.
 
 ## Install From The ITECS Marketplace
 

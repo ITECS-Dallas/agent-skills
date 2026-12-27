@@ -1,9 +1,9 @@
 {
-  "source_revision": "87e82b5d6a3de7ceed33ce9ba53a84fd2ea6ca2d",
+  "source_revision": "bc653bdbf723eab7bede755e6ef7a78b9b10c380",
   "source_dirty": false,
   "go_toolchain": "go version go1.27.5 darwin/arm64",
   "plugin": "itecs-halopsa",
-  "version": "0.19.0",
+  "version": "0.19.1",
   "build_flags": [
     "-trimpath",
     "-ldflags=-s -w -buildid="
@@ -12,7 +12,7 @@
     {
       "path": "bin/halopsa-mcp-darwin-amd64",
       "target": "darwin-amd64",
-      "sha256": "1ed4450fba0c38b401b6546a9e7fc40cf56626099fa0004a3a8209e1b87a5adb",
+      "sha256": "e6540f7d5aea8d261ce9a7d046598f374b34a79e0c36daa5748d78f795934b47",
       "bytes": 11349280,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
@@ -20,7 +20,7 @@
     {
       "path": "bin/halopsa-mcp-darwin-arm64",
       "target": "darwin-arm64",
-      "sha256": "8c95327024800a0cfcce12cbf8e27a0b80d54ae0e4238bc5e915fdec64530084",
+      "sha256": "9298d6e1e27421903139bce043565acebc1b9246054ffd72497d0302c5f1d216",
       "bytes": 10450946,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
@@ -28,7 +28,7 @@
     {
       "path": "bin/halopsa-mcp-linux-amd64",
       "target": "linux-amd64",
-      "sha256": "625a02eddafd8d3a629244d4a13057c98922e8671a512b6dcedd6466fdcfcd7b",
+      "sha256": "86c88392405dd884864178e650ca596fcb2ef17a52c3ae5b7288a862bddd7301",
       "bytes": 10920060,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
@@ -36,7 +36,7 @@
     {
       "path": "bin/halopsa-mcp-linux-arm64",
       "target": "linux-arm64",
-      "sha256": "5c852f669fa778b8f8136fa26845324e381d26dd2adcab36f7a160e275fa8cd7",
+      "sha256": "128175aa4d340c6346cb8b92206f201d4bbe955d51833fdb8996e8b485f211bd",
       "bytes": 10027132,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
@@ -44,7 +44,7 @@
     {
       "path": "bin/halopsa-mcp-windows-amd64.exe",
       "target": "windows-amd64",
-      "sha256": "37a85f9707af756af336d8336f5cb427e950fbbc921b98ffc371ed0bfb036b10",
+      "sha256": "43355a3bdf66307286020461591f753b4b97de6c4a64f75124b96f5ce5bfbcf7",
       "bytes": 11210240,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
@@ -52,7 +52,7 @@
     {
       "path": "bin/halopsa-mcp-windows-arm64.exe",
       "target": "windows-arm64",
-      "sha256": "3b03f4a875cd208fe886f44a00670e6b6cd7e034c4b71d041c5f88c711c0a265",
+      "sha256": "4cd2e95fbaa12e18c6fd6cf9b8b0533710e3d057338dc216f8011fd391f77655",
       "bytes": 10185728,
       "module": "connectors/halopsa",
       "command": "./cmd/mcp"
