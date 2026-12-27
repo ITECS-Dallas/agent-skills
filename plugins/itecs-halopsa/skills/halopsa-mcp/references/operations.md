@@ -97,6 +97,6 @@ with kind `fields` and search `plan`; use kind `teams` for queue IDs.
 
 ## Scopes and configuration
 
-Sales opportunity scopes are `read:sales` and `edit:sales`. Customer, asset, contract and invoice writes require their corresponding `edit:*` scopes. Use the existing per-technician Automation Vault item and [platform setup](../../../README.md#runtime-configuration). Preserve the external config and managed `op-itecs` wrapper on macOS and Linux.
+Sales opportunity scopes are `read:sales` and `edit:sales`. Customer, asset, contract and invoice writes require their corresponding `edit:*` scopes. Use the existing per-technician credential manager item and [platform setup](../../../README.md#runtime-configuration). Preserve the external config and managed `op-itecs` wrapper on macOS and Linux.
 
 Asset updates merge the requested asset-type values into the current field list. Set a specific value to empty to clear it. A contract's writable `description` is stored in `note`; `refextra` is the computed reference. Missing requested or nested values in readback remain unverified.

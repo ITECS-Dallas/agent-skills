@@ -1,5 +1,4 @@
 {
-  "source_repository": "https://github.com/ITECS-Dallas/GO-MCP",
   "source_revision": "8ff4ef9516c301b5bb47ec7811ebe78fead0d195",
   "source_dirty": false,
   "go_toolchain": "go version go1.27.1 darwin/arm64",

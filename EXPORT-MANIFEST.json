@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "description": "ITECS agent skills for reusable development workflow and GO-MCP billing connectors.",
+  "description": "ITECS agent skills for reusable development workflow and billing connectors.",
   "source_repo": "git@github.com:ITECS-Dallas/agent-skills.git",
   "plugin_path": "plugins/portable-development-workflow",
   "plugins": [

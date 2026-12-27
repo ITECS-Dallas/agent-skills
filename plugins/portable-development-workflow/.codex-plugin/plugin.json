@@ -1,7 +1,7 @@
 {
   "name": "portable-development-workflow",
   "version": "0.2.1",
-  "description": "ITECS agent skills for reusable development workflow and GO-MCP billing connectors.",
+  "description": "ITECS agent skills for reusable development workflow and billing connectors.",
   "author": {
     "name": "ITECS-Dallas"
   },
@@ -25,8 +25,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "ITECS Agent Skills",
-    "shortDescription": "Reusable workflow and GO-MCP connector skills",
-    "longDescription": "Reusable frontend, backend, boundary-testing, delivery, documentation, PR workflow, and ITECS GO-MCP billing connector skills for coding agents.",
+    "shortDescription": "Reusable workflow and connector skills",
+    "longDescription": "Reusable frontend, backend, boundary-testing, delivery, documentation, PR workflow, and ITECS billing connector skills for coding agents.",
     "developerName": "ITECS-Dallas",
     "category": "Coding",
     "capabilities": [
@@ -40,7 +40,7 @@
       "Fix a frontend-to-backend contract bug and add focused boundary tests.",
       "Review whether a code change is minimal, well-tested, and ready to hand off.",
       "Audit a public website for crawlability, metadata, schema, internal links, mobile rendering, and AI visibility.",
-      "Use the GO-MCP HaloPSA, vCenter, or Pax8 connector skills for a read-only billing audit workflow."
+      "Use the HaloPSA, vCenter, or Pax8 connector skills for a read-only billing audit workflow."
     ],
     "brandColor": "#2563EB",
     "screenshots": []

@@ -1,5 +1,4 @@
 {
-  "source_repository": "https://github.com/ITECS-Dallas/GO-MCP",
   "source_revision": "87e82b5d6a3de7ceed33ce9ba53a84fd2ea6ca2d",
   "source_dirty": false,
   "go_toolchain": "go version go1.27.5 darwin/arm64",
@@ -131,11 +130,11 @@
   "runtime_files": [
     {
       "path": "runtime/itecs-relay/README.md",
-      "sha256": "d73cb3e6b5db981f49bc997c30cc9f686ae196ea4f353472d7511ab25056dc1e"
+      "sha256": "1416398f166cc7e42cc4178b6954423cedf44510dedb5f9f0f3e2889b4da7518"
     },
     {
       "path": "runtime/itecs-relay/config.example.json",
-      "sha256": "204b33adc32282100c3217028b0c9411869cfd91851b9382e8a7c6d109c830d1"
+      "sha256": "1d28988d55644b76ab17d6b18623137b8b91b36baef63dcb9b30459360e0478c"
     },
     {
       "path": "runtime/itecs-relay/install-user-service.sh",
@@ -151,7 +150,7 @@
     },
     {
       "path": "runtime/itecs-relay/relay/decision.py",
-      "sha256": "1546e256c9d9f1cb30df95f98fddb79eebd755e79cac0bed16d1f9c1f78fefae"
+      "sha256": "dba99c5f5b5d5c21d89742375773566eac9cc39bd5f6f4b22db63885b573c0af"
     },
     {
       "path": "runtime/itecs-relay/relay/documentation.py",
@@ -167,7 +166,7 @@
     },
     {
       "path": "runtime/itecs-relay/relay/notify_smtp.py",
-      "sha256": "f8ca7b11c81423ecdef30b8d6cf418691b8f9d37db427d6041eeced2939281fa"
+      "sha256": "52701e9ed21fa62a7021b6be0008817f054bf11f9a48eff606f46c1b86c4a76a"
     },
     {
       "path": "runtime/itecs-relay/relay/store.py",

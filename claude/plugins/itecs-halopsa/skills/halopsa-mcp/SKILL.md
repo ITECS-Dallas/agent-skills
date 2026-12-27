@@ -5,7 +5,7 @@ description: Use for HaloPSA global search, saved reports, invoices, recurring s
 
 # HaloPSA technician operations
 
-Use the installed `halopsa.*` tools. For a ticket reference such as `ITECS-0095045`, pass the reference directly to `halopsa.tickets.get`, `compact: true`, and `include_actions: false`. Include recent actions when the technician asks for a review or the action history is needed. Search with the relevant `.list` tool when no exact ID is known.
+Use the installed `halopsa.*` tools. For a ticket reference such as `ITECS-0000123`, pass the reference directly to `halopsa.tickets.get`, `compact: true`, and `include_actions: false`. Include recent actions when the technician asks for a review or the action history is needed. Search with the relevant `.list` tool when no exact ID is known.
 
 - **Create a ticket.** Start with `halopsa.tickets.create` using the facts supplied. Resolve missing routing or tenant fields only. Read back the created ticket.
 - **Mark In Progress, Start Work, Resolve or Close.** Use the ticket's current record and the matching [ticket action](references/ticket-actions.md).

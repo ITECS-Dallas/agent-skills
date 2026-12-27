@@ -1,6 +1,6 @@
 # HaloPSA sales opportunity workflow
 
-Record an authorized new sales inquiry as a HaloPSA Project Opportunity. Add requested sales updates such as emails, meeting summaries and cheat sheets as internal notes. The sales document library keeps generating and owning proposals, SOWs and cheat sheets; HaloPSA holds the opportunity record, owner, stage and evidence for the handoff to delivery.
+Use the tenant's opportunity type and workflow for the requested sales record. Attach only the selected documents, and record ownership, stage and handoff information from the verified opportunity.
 
 Prefer the typed tools below. Use other available routes when the technician requests work the connector does not yet support, preserving the existing credential workflow.
 
@@ -10,11 +10,11 @@ Reuse known IDs and search for records whose identity is unresolved before creat
 
 ## Sequence for a new inquiry
 
-1. **Prospect client** - `halopsa.clients.create` with the company name, `top_level_id` (metadata kind `top_levels`, normally Areas), `relationship_ids` (kind `client_relationships`, Prospect), `exclude_from_accounting: true`, and the website, reference and main site address when known.
+1. **Prospect client** - `halopsa.clients.create` with the company name, `top_level_id` (metadata kind `top_levels`), `relationship_ids` (kind `client_relationships`, Prospect), the approved value of `exclude_from_accounting`, and the website, reference and main site address when known.
 2. **Contact** - `halopsa.users.create` with first and last name, email, phone, mobile and job title. HaloPSA sends no welcome or portal email.
 3. **Opportunity** - resolve the Project Opportunity type with kind `ticket_types` and `halopsa.agents.me` for the sales owner, then `halopsa.opportunities.create` with the client, contact, `agent_id`, summary and details. Opportunities need no support category, impact or urgency. The preview lists the type's fields; supply everything in `missing` (the tenant marks fields such as Target Date mandatory) and use names from `fields[].choices` for selections. Ask the requester for a missing value instead of inventing one.
-4. **Sales history** - `halopsa.ticket_actions.create_private_note` on the opportunity for each email, call or meeting summary and cheat sheet.
-5. **Documents** - `halopsa.attachments.upload` for cheat sheets, the exact approved SOW version and the customer's approval evidence. Upload the reviewed file from the sales library and pass the preview's `expected_sha256`. Attachments are internal; HaloPSA end users do not see them.
+4. **Sales history** - `halopsa.ticket_actions.create_private_note` on the opportunity for each email, call or meeting summary and sales update.
+5. **Documents** - `halopsa.attachments.upload` for supporting documents, the exact approved SOW version and the customer's approval evidence. Upload the reviewed file from the selected document library and pass the preview's `expected_sha256`. Attachments are internal; HaloPSA end users do not see them.
 
 ## Advancing the opportunity
 

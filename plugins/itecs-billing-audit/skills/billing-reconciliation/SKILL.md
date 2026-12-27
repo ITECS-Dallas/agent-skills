@@ -5,7 +5,7 @@ description: Use when producing monthly source reports, reviewing billing mappin
 
 # Billing reports and reconciliation
 
-This plugin contains native source report commands for HaloPSA, vCenter, Pax8, Sophos Central, Check Point Harmony, Veeam Cloud Connect and Commvault, plus the offline reconciler and staged audit script. No Go installation or GO-MCP checkout is needed. Locate this installed plugin directory from the available skill path and execute its scripts by absolute path.
+This plugin contains native source report commands for HaloPSA, vCenter, Pax8, Sophos Central, Check Point Harmony, Veeam Cloud Connect and Commvault, plus the offline reconciler and staged audit script. No Go installation or checkout is needed. Locate this installed plugin directory from the available skill path and execute its scripts by absolute path.
 
 Use the requested month. If unspecified, state the current-month assumption and proceed. Resolve required paths and facts from the current task before asking for missing inputs. Default generated reports to a `reports` directory in the user's working folder; use an explicit output path when supplied.
 
@@ -26,6 +26,6 @@ The existing per-user connector config is used by default. Config and credential
 
 A mapping correction creates a new reconciliation attempt against the existing source bytes; it does not require another vendor collection. Current finalization includes vCenter because the identity-resolution contract is vCenter-to-HaloPSA. Non-vCenter-only selections support collection. Commvault has a standalone report command but is not a consolidated selected source.
 
-Read [the source workflow contract](../../references/source-billing-reconciliation.md) when resolving mappings, interpreting source quality, or reviewing decreases. The packaged scripts implement the existing source contracts and decisions. The copied [monthly runbook](../../references/monthly-billing-audit.md) explains the hosting and multi-source phases; replace repo `make` commands with the packaged scripts described here.
+Read [the evidence guide](../../references/source-billing-reconciliation.md) when resolving mappings, interpreting source quality, or reviewing decreases. The packaged scripts implement the existing source contracts and decisions. The [monthly report guide](../../references/monthly-billing-audit.md) explains the hosting and multi-source phases.
 
 For direct offline diagnostics use `scripts/run-reconcile` with the original reconciler flags. Report the generated paths, source/reconciliation IDs, meaningful differences and unresolved evidence. A successful extraction is distinct from a completed reconciliation.

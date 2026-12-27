@@ -21,4 +21,4 @@ Install ITECS Billing Audit for packaged `scripts/run-source-report checkpoint-h
 
 ## Source
 
-Implementation remains in GO-MCP `connectors/checkpoint-harmony`. The package build manifest records its source revision and binary hashes.
+Implementation remains in `connectors/checkpoint-harmony`. The package build manifest records its source revision and binary hashes.

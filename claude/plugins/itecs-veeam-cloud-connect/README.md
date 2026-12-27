@@ -25,4 +25,4 @@ Install ITECS Billing Audit for packaged `scripts/run-source-report veeam-cloud-
 
 ## Source
 
-Implementation remains in GO-MCP `connectors/veeam-cloud-connect`. The package build manifest records its source revision and binary hashes.
+Implementation remains in `connectors/veeam-cloud-connect`. The package build manifest records its source revision and binary hashes.

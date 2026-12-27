@@ -9,12 +9,12 @@
       "client_id_command": [
         "op",
         "read",
-        "op://Automation Vault/REPLACE_WITH_ITEM/CLIENT_ID"
+        "op://Example/REPLACE_WITH_ITEM/CLIENT_ID"
       ],
       "access_key_command": [
         "op",
         "read",
-        "op://Automation Vault/REPLACE_WITH_ITEM/ACCESS_KEY"
+        "op://Example/REPLACE_WITH_ITEM/ACCESS_KEY"
       ],
       "timeout_seconds": 30,
       "max_attempts": 3

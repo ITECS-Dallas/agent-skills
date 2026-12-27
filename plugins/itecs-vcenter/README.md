@@ -4,7 +4,7 @@
 
 ## Tool Surface
 
-The MCP server exposes the current GO-MCP vCenter tools from `GO-MCP/connectors/vcenter`.
+The package provides read-only vCenter tools. See the [tool catalog](https://github.com/ITECS-Dallas/agent-skills/blob/main/TOOL-CATALOG.json).
 
 ## Runtime Configuration
 
@@ -73,16 +73,6 @@ For feature discovery without printing secrets:
 go run github.com/modelcontextprotocol/go-sdk/examples/client/listfeatures@latest \
   bash ./scripts/run-vcenter-mcp
 ```
-
-## Source Of Truth
-
-The connector implementation source of truth remains the sibling GO-MCP checkout:
-
-```text
-GO-MCP/connectors/vcenter
-```
-
-Rebuild this plugin's binaries only from that connector after its tests pass.
 
 ## Packaged reporting and diagnostics
 

@@ -475,38 +475,10 @@ const textExtensions = new Set([
   '.txt'
 ]);
 
-// This deployment path is part of the requested HaloPSA support workflow.
-const supportDocumentationPath = ['', 'home', 'itecs', 'US1'].join('/').toLowerCase();
-const supportDocumentationFiles = new Set([
-  'README.md',
-  'plugins/itecs-halopsa/README.md',
-  'plugins/itecs-halopsa/docs/linux-support-agent.md',
-  'plugins/itecs-halopsa/runtime/itecs-relay/README.md',
-  'plugins/itecs-halopsa/skills/service-desk-client-troubleshooting/references/conversation.md'
-]);
-
 for (const file of walk(repoRoot)) {
   if (!textExtensions.has(path.extname(file))) continue;
   const rel = path.relative(repoRoot, file);
-  // claude/plugins/<name> holds generated copies of plugins/<name>
-  // (build-claude-marketplace.py --check keeps them identical), so the same
-  // per-file allowances apply.
-  const source = rel.split(path.sep).join('/').replace(/^claude\/plugins\//, 'plugins/');
-  let content = fs.readFileSync(file, 'utf8').toLowerCase();
-  if (supportDocumentationFiles.has(source)) {
-    content = content.replaceAll(supportDocumentationPath, '');
-  }
-  if (source === 'plugins/itecs-halopsa/runtime/itecs-relay/config.example.json') {
-    // These exact example roots belong to the explicitly requested Linux service.
-    // The portable workflow and every other file retain the normal path check.
-    for (const parts of [
-      ['', 'home', 'itecs', 'US1'],
-      ['', 'home', 'itecs', 'agent-skills'],
-      ['', 'home', 'itecs', '.local', 'state', 'itecs-relay']
-    ]) {
-      content = content.replaceAll(parts.join('/').toLowerCase(), '');
-    }
-  }
+  const content = fs.readFileSync(file, 'utf8').toLowerCase();
   for (const term of bannedTerms) {
     if (content.includes(term.toLowerCase())) {
       errors.push(`project-specific term "${term}" found in ${rel}`);

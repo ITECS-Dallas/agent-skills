@@ -175,7 +175,7 @@ def main():
                 raise RuntimeError("Binary hash mismatch: " + row["path"])
     previous = {key: os.environ.get(key) for key in (profile_variable, "HALOPSA_MCP_CONFIG")}
     try:
-        with tempfile.TemporaryDirectory(prefix="Atlas Zoë Tech ") as temp:
+        with tempfile.TemporaryDirectory(prefix="Test Zoë Tech ") as temp:
             scratch = Path(temp)
             profile = scratch / "Native profile"
             config = profile / ".codex/halopsa-mcp/config.json"

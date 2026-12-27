@@ -13,6 +13,6 @@ Use the installed `ncentral` server backed by the official N-able GraphQL MCP se
 - Preserve customer/device identifiers, source timestamps and relevant units in findings. Summarize by default; disclose only the customer detail needed for the request.
 - Keep this integration read-only. Do not change endpoints or enable writes to overcome an authentication or capability error.
 - A successful MCP handshake establishes connectivity only. Validate expected self-hosted server/customer coverage and a known device before claiming readiness.
-- This plugin does not supply a GO-MCP monthly billing source contract. Keep cross-system mapping and billing reconciliation in their owning workflow.
+- This plugin does not supply a monthly billing source contract. Keep cross-system mapping and billing reconciliation in their owning workflow.
 
-For installation and environment-backed token setup, read [the plugin README](../../README.md). Never print or extract token values into chat. Programmatic Automation Vault reads use the approved absolute `op-itecs` wrapper; stop on wrapper failure.
+For installation and environment-backed token setup, read [the plugin README](../../README.md). Never print or extract token values into chat. Programmatic credential manager reads use the approved absolute `op-itecs` wrapper; stop on wrapper failure.

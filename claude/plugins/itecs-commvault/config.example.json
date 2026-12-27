@@ -7,7 +7,7 @@
       "access_token_command": [
         "op",
         "read",
-        "op://Automation Vault/REPLACE_WITH_ITEM/ACCESS_TOKEN"
+        "op://Example/REPLACE_WITH_ITEM/ACCESS_TOKEN"
       ],
       "timeout_seconds": 30,
       "max_attempts": 3,

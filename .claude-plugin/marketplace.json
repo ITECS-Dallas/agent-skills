@@ -10,7 +10,7 @@
     {
       "name": "portable-development-workflow",
       "source": "./claude/plugins/portable-development-workflow",
-      "description": "ITECS agent skills for reusable development workflow and GO-MCP billing connectors.",
+      "description": "ITECS agent skills for reusable development workflow and billing connectors.",
       "version": "0.2.1",
       "category": "Coding"
     },
@@ -80,7 +80,7 @@
     {
       "name": "itecs-ncentral-rest",
       "source": "./claude/plugins/itecs-ncentral-rest",
-      "description": "Read-only self-hosted N-central REST inventory with automatic ITECS Automation Vault setup.",
+      "description": "Read-only self-hosted N-central REST inventory with managed first-run setup.",
       "version": "0.1.2",
       "category": "Business"
     },

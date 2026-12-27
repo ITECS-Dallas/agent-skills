@@ -10,8 +10,6 @@ case "$PLATFORM" in
 esac
 CONFIG_PATH="${HOME:?HOME is required}/.codex/halopsa-mcp/config.json"
 FORCE=0
-BASE_URL="https://halopsa.itecs.io/api"
-TOKEN_URL="https://halopsa.itecs.io/auth/token"
 
 usage() {
   cat <<'EOF'
@@ -78,16 +76,31 @@ if [[ -e "$CONFIG_PATH" && "$FORCE" -ne 1 ]]; then
   fail "config already exists at $CONFIG_PATH; rerun with --force to replace it"
 fi
 
-ITEM_TITLE="GO-MCP HaloPSA $TECHNICIAN Read Write"
-VAULT_PREFIX="op://Automation Vault/$ITEM_TITLE"
+profile="$HOME/.config/itecs-agent-skills/halopsa.txt"
+if [[ ! -f "$profile" ]]; then
+  profile="$HOME/Github/agent-skills-internal/provisioning/halopsa.txt"
+fi
+[[ -f "$profile" ]] || fail 'install the managed halopsa.txt profile in ~/.config/itecs-agent-skills/ or use an existing connector config'
+{
+  IFS= read -r origin
+  IFS= read -r reference || [[ -n "$reference" ]]
+} < "$profile" || fail 'incomplete halopsa setup profile'
+origin=${origin%$'\r'}
+reference=${reference%$'\r'}
+[[ "$origin" == https://* && "$reference" == op://* ]] || fail 'invalid halopsa setup profile'
+BASE_URL="$origin/api"
+TOKEN_URL="$origin/auth/token"
+pattern='{technician}'
+VAULT_PREFIX=${reference/"$pattern"/"$TECHNICIAN"}
+ITEM_TITLE="$TECHNICIAN"
 
 read_op_field() {
   local field="$1"
   local value
   if ! value=$("$OP_COMMAND" read "$VAULT_PREFIX/$field" 2>/dev/null); then
-    fail "Automation Vault item '$ITEM_TITLE' is missing, inaccessible, or incomplete at field $field"
+    fail "Credential item '$ITEM_TITLE' is missing, inaccessible, or incomplete at field $field"
   fi
-  [[ -n "$value" ]] || fail "Automation Vault item '$ITEM_TITLE' has an empty $field field"
+  [[ -n "$value" ]] || fail "Credential item '$ITEM_TITLE' has an empty $field field"
   printf '%s' "$value"
 }
 
@@ -163,8 +176,8 @@ trap cleanup EXIT
   printf '{\n  "servers": [\n    {\n'
   printf '      "id": "itecs-halopsa",\n'
   printf '      "name": "ITECS HaloPSA",\n'
-  printf '      "base_url": "%s",\n' "$BASE_URL"
-  printf '      "token_url": "%s",\n' "$TOKEN_URL"
+  printf '      "base_url": %s,\n' "$(json_string "$BASE_URL")"
+  printf '      "token_url": %s,\n' "$(json_string "$TOKEN_URL")"
   printf '      "client_id_command": [%s, "read", %s],\n' "$(json_string "$OP_COMMAND")" "$(json_string "$VAULT_PREFIX/HALO_CLIENT_ID")"
   printf '      "client_secret_command": [%s, "read", %s],\n' "$(json_string "$OP_COMMAND")" "$(json_string "$VAULT_PREFIX/HALO_CLIENT_SECRET")"
   printf '      "scope_command": [%s, "read", %s],\n' "$(json_string "$OP_COMMAND")" "$(json_string "$VAULT_PREFIX/HALO_SCOPE")"

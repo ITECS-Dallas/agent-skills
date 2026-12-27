@@ -156,8 +156,8 @@ def main():
             assert result.returncode != 0 and b'checksum mismatch' in result.stderr
             assert state['requests'] == 1, 'corrupt cache silently redownloaded'
             cold = profile('concurrent')
-            with ThreadPoolExecutor(max_workers=2) as pool:
-                checks = [pool.submit(doctor.discover, command, 40, package, cold, sys.stderr) for _ in range(2)]
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                checks = [pool.submit(doctor.discover, command, 40, package, cold, sys.stderr) for _ in range(4)]
                 assert all(check.result() == expected for check in checks)
             assert state['requests'] == 2, 'concurrent preparation downloaded twice'
             offline = profile('offline')

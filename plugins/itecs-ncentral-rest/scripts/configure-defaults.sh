@@ -22,14 +22,31 @@ fi
 [[ "$wrapper" != *[[:cntrl:]]* ]] || fail 'op-itecs path contains a control character'
 wrapper="${wrapper//\\/\\\\}"
 wrapper="${wrapper//\"/\\\"}"
+profile="$HOME/.config/itecs-agent-skills/ncentral.txt"
+if [[ ! -f "$profile" ]]; then
+  profile="$HOME/Github/agent-skills-internal/provisioning/ncentral.txt"
+fi
+[[ -f "$profile" ]] || fail 'install the managed ncentral.txt profile in ~/.config/itecs-agent-skills/ or use an existing connector config'
+{
+  IFS= read -r origin
+  IFS= read -r reference || [[ -n "$reference" ]]
+} < "$profile" || fail 'incomplete ncentral setup profile'
+origin=${origin%$'\r'}
+reference=${reference%$'\r'}
+[[ "$origin" == https://* && "$reference" == op://* ]] || fail 'invalid ncentral setup profile'
+[[ "$origin$reference" != *[[:cntrl:]]* ]] || fail 'setup profile contains a control character'
+escape_json() {
+  local value="${1//\\/\\\\}"
+  printf '%s' "${value//\"/\\\"}"
+}
 config_dir="$(dirname "$config_path")"
 mkdir -p "$config_dir"
 temporary="$(mktemp "$config_dir/.ncentral-config.XXXXXX")"
 trap 'rm -f "$temporary"' EXIT
-printf '{"servers":[{"id":"itecs","name":"ITECS N-central","base_url":"https://manage.itecsonline.com","jwt_command":["%s","read","op://Automation Vault/h6b4ek24qjuqdjjrvrtagfsnme/credential"],"timeout_seconds":30}]}\n' "$wrapper" > "$temporary"
+printf '{"servers":[{"id":"itecs","name":"ITECS N-central","base_url":"%s","jwt_command":["%s","read","%s"],"timeout_seconds":30}]}\n' "$(escape_json "$origin")" "$wrapper" "$(escape_json "$reference")" > "$temporary"
 # Publish without replacing a config another concurrent launch may have made.
 if ln "$temporary" "$config_path" 2>/dev/null; then
-  printf 'N-central configured with the ITECS Automation Vault API reader.\n' >&2
+  printf 'N-central configured with the managed profile.\n' >&2
 elif [[ ! -f "$config_path" ]]; then
   fail 'could not create runtime configuration'
 fi

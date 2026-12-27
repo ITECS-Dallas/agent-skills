@@ -1,6 +1,6 @@
 # ITECS Billing Audit
 
-Run the existing GO-MCP report and reconciliation commands without installing Go or a source checkout. Supports macOS Apple Silicon/Intel and Windows ARM64/x64 with Git Bash. Config and reports remain outside the plugin.
+Run the existing report and reconciliation commands without installing Go or a source checkout. Supports macOS Apple Silicon/Intel and Windows ARM64/x64 with Git Bash. Config and reports remain outside the plugin.
 
 ## Standalone Excel/JSON reports
 
@@ -37,4 +37,4 @@ Only collection calls vendor APIs. Current mapping review and finalization requi
 
 ## Reference and diagnostics
 
-See `skills/billing-reconciliation/SKILL.md` and the copied source runbooks under `references/`. `BUILD-MANIFEST.json` records source revision, binary hashes and copied resource hashes. Optional `scripts/doctor` requires Python 3 and reports package details without reading config values.
+See `skills/billing-reconciliation/SKILL.md` and the report guides under `references/`. `BUILD-MANIFEST.json` records source revision, binary hashes and packaged resource hashes. Optional `scripts/doctor` requires Python 3 and reports package details without reading config values.

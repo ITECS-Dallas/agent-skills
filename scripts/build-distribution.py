@@ -93,7 +93,7 @@ def seal_binaries(source, manifest, identity, header, assets, release_url):
         seen.add(relative)
         native = source / relative
         if not native.is_file():
-            raise ValueError('missing local build; run scripts/build-packages.py for ' + identity['name'] + ': ' + str(native))
+            raise ValueError('missing local build for ' + identity['name'] + ': ' + str(native))
         if digest(native) != binary['sha256'] or native.stat().st_size != binary['bytes']:
             raise ValueError('unsealed binary: ' + str(native))
         name = identity['name'] + '-' + identity['version'] + '-' + relative.replace('/', '-') + '.gz'

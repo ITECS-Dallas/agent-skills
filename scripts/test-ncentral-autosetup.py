@@ -41,13 +41,16 @@ def main():
         env.pop('NCENTRAL_MCP_CONFIG', None)
         launcher = ['bash', str(plugin / 'scripts/run-ncentral-mcp')]
         config = Path(env['HOME']) / '.codex/ncentral-mcp/config.json'
+        profile = Path(env['HOME']) / '.config/itecs-agent-skills/ncentral.txt'
+        profile.parent.mkdir(parents=True)
+        profile.write_bytes(b'https://ncentral.example.test\r\nop://Example/Test/credential\r\n')
         result = run(launcher + ['--test', 'argument with spaces'], env, '{"jsonrpc":"2.0"}\n')
         assert result.returncode == 17, result.stderr
         assert result.stdout.splitlines() == ['-config', str(config), '--test', 'argument with spaces', '{"jsonrpc":"2.0"}']
         data = json.loads(config.read_text())
         server = data['servers'][0]
-        assert server['base_url'] == 'https://manage.itecsonline.com'
-        assert server['jwt_command'] == [str(commands / 'op-itecs'), 'read', 'op://Automation Vault/h6b4ek24qjuqdjjrvrtagfsnme/credential']
+        assert server['base_url'] == 'https://ncentral.example.test'
+        assert server['jwt_command'] == [str(commands / 'op-itecs'), 'read', 'op://Example/Test/credential']
         assert stat.S_IMODE(config.stat().st_mode) == 0o600
         assert not marker.exists(), 'setup must not read any secret'
         assert 'secret-must-never-appear' not in config.read_text() + result.stdout + result.stderr
